@@ -4,12 +4,14 @@ title: Spin App
 description: A redesign of a mobile top-up app that moves the reward wheel to after payment. Based on intuition, tested with 3 people, never built for lack of funding.
 role: UI/UX & brand
 role_short: UI/UX & Brand
-result: Full redesign; never implemented, for lack of funding.
+result: Proposed redesign (not implemented), for lack of funding.
 tools: Figma, Illustrator, Photoshop
 year: 2025
 home_order: 5
+wink: wheel
+status: Proposed redesign (not implemented)
 hide_from_home: true   # still hidden from the home rail (Ale, 2026-11-12); order 5 for "next project"
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-13
 categories: ux-ui identity motion
 cover_image: /assets/img/spin_view.webp
 
@@ -32,7 +34,8 @@ fr:
   description: "La refonte d'une appli de recharge mobile qui place la roue des récompenses après le paiement. Fondée sur l'intuition, testée avec 3 personnes, jamais développée faute de financement."
   role: UI/UX & marque
   role_short: UI/UX & Marque
-  result: "Refonte complète ; jamais mise en œuvre, faute de financement."
+  status: Refonte proposée (non implémentée)
+  result: "Refonte proposée (non implémentée), faute de financement."
   summary: "Montrer une tête de mort qui vous annonce que vous avez perdu à la roue pouvait dissuader d'acheter."
   project_type: Refonte d'appli mobile
   hero_alt: "L'écran d'accueil repensé de Spin App sur un téléphone, devant les écrans du montant, de l'abonnement, du compte et de l'opérateur"

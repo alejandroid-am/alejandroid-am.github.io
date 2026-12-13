@@ -12,7 +12,4 @@
 #     order: 1
 #
 # Empty list = nothing shown.
-items:
-  - name: "In-House Tools"
-    type: { fr: "Outils web", en: "Web tools" }
-    order: 1
+items: []

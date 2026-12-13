@@ -7,14 +7,16 @@ tools: Figma, Illustrator
 year: 2025
 categories: ux-ui identity
 cover_image: /assets/img/workpics-view.webp
-home_order: 1
-last_modified_at: 2026-11-23
+home_order: 4
+wink: shutter
+status: Published on the Google Play Store
+last_modified_at: 2026-12-13
 
 # --- Layout C "Gallery with captions" (see _projects/spin_app.md) ---
 case_layout: c
 summary: People who aren't very familiar with technology, but who all know how to use a phone and how to read.
 project_type: Logo and app screens
-result: WorkPics is published on Google Play.
+result: Published on the Google Play Store
 # Hero: Mockup 8 from Figma-png-WorkPics.zip. Every WorkPics screen on this page is
 # from Ale's Figma prototype, not a capture of the published app: Prototype Figma label.
 hero_image: /assets/img/Workpics/workpics-hero-mockup.webp
@@ -31,7 +33,8 @@ fr:
   role: Design visuel (logo et écrans de l'appli)
   summary: Des personnes peu familières avec la technologie, mais qui savent toutes utiliser un téléphone et lire.
   project_type: Logo et écrans d'appli
-  result: WorkPics est publiée sur Google Play.
+  status: Application publiée sur le Google Play Store
+  result: Application publiée sur le Google Play Store
   hero_alt: Un téléphone affichant l'écran de connexion de WorkPics, posé sur un chariot métallique orange
 
 # Open, Shoot, Done: three frames of the Figma prototype (Login, Camera, Camera 3),
