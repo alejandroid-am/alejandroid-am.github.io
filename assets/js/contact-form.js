@@ -4,7 +4,6 @@
   ---------------------------------------------------------------
   Without JS the form posts to Formspree as a normal HTML form.
   With JS:
-  - the offer (and request type) is preselected from ?offre=<id>
   - ?projet=<title> (locked project) prefills the message and subject
   - fields are trimmed, errors appear next to the field in plain words
   - sends with fetch, the button switches to "Envoi…" at once
@@ -28,22 +27,12 @@
 
   const button = form.querySelector(".form-submit");
   const buttonLabel = button.textContent;
-  const offre = form.querySelector("#cf-offre");
   const demande = form.querySelector("#cf-demande");
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   let sending = false;
 
   form.setAttribute("novalidate", "");
 
-  /* --- Preselect the offer coming from a card (?offre=revue-ux) --- */
-  const wanted = new URLSearchParams(window.location.search).get("offre");
-  if (wanted && offre) {
-    const option = Array.from(offre.options).find(o => o.value === wanted);
-    if (option) {
-      offre.value = wanted;
-      if (demande && !demande.value) demande.value = option.dataset.demande || "projet";
-    }
-  }
   /* --- Case study on request (?projet=<title>, from a locked project) ---
      Prefills the message and the email subject; the visitor can edit both. */
   const projet = new URLSearchParams(window.location.search).get("projet");
@@ -53,16 +42,6 @@
     message.value = line + "\n\n";
     const subject = form.querySelector('input[name="_subject"]');
     if (subject) subject.value += " · " + line;
-  }
-  /* Picking an offer also classifies the request, if not chosen yet */
-  if (offre && demande) {
-    offre.addEventListener("change", () => {
-      const option = offre.options[offre.selectedIndex];
-      if (!demande.value && option.dataset.demande) {
-        demande.value = option.dataset.demande;
-        validate(demande);
-      }
-    });
   }
 
   /* --- Validation --- */

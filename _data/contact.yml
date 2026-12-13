@@ -1,11 +1,11 @@
 # Contact section copy (home, FR source + EN).
 fr:
-  title: Parlons de votre projet
-  reply: "Réponse sous 48&nbsp;h ouvrées."
+  title: Écrivez-moi
+  reply: "Pour un projet, une équipe ou simplement échanger&nbsp;: je réponds sous 48&nbsp;h ouvrées."
   cal_text: "Vous préférez réserver directement un créneau&nbsp;?"
   cal_link: Échanger 20 min
   email_label: "Envoyer un email"
-  required_note: "Tous les champs sont obligatoires, sauf l'offre."
+  required_note: "Tous les champs sont obligatoires."
   name: Nom
   name_err: Indiquez votre nom.
   email: Email
@@ -16,30 +16,26 @@ fr:
   demande_err: Choisissez le type de demande.
   demandes:
     - value: projet
-      label: Projet client
-    - value: agence
-      label: Agence / sous-traitance
-    - value: recrutement
-      label: Recrutement
+      label: Un projet
+    - value: equipe
+      label: Une équipe
     - value: autre
       label: Autre
-  offre: Offre (facultatif)
-  offre_unknown: Je ne sais pas encore
   message: Message
   message_err: Décrivez votre besoin en quelques mots.
   submit: Envoyer ma demande
   sending: "Envoi…"
   subject: Nouvelle demande via alejandro-is.me
-  success: "Merci, j'ai bien reçu votre demande. Je vous réponds sous 48&nbsp;h ouvrées. En attendant, voici <a href=\"/services/#process\" class=\"about-link\">comment ça se passe</a>."
+  success: "Merci, j'ai bien reçu votre demande. Je vous réponds sous 48&nbsp;h ouvrées."
   error: "L'envoi n'a pas abouti. Votre message est toujours là&nbsp;: réessayez dans un instant, ou écrivez-moi directement à <a href=\"mailto:ale.amaro.m@proton.me\" class=\"about-link\">ale.amaro.m@proton.me</a>."
   privacy: "Vos données servent uniquement à répondre à votre demande. Elles sont conservées 12 mois, puis supprimées. Pour y accéder ou les faire supprimer, écrivez-moi à ale.amaro.m@proton.me. Détails dans les <a href=\"/mentions-legales.html\" class=\"about-link\">mentions légales</a>."
 en:
-  title: Let's talk
-  reply: Reply within 48 working hours.
+  title: Get in touch
+  reply: "For a project, a team or just a chat: I reply within 2 working days."
   cal_text: Prefer to book a slot directly?
   cal_link: Book a 20-min call
   email_label: Send an email
-  required_note: All fields are required, except the offer.
+  required_note: All fields are required.
   name: Name
   name_err: Please enter your name.
   email: Email
@@ -50,20 +46,16 @@ en:
   demande_err: Please choose the type of request.
   demandes:
     - value: projet
-      label: Client project
-    - value: agence
-      label: Agency / subcontracting
-    - value: recrutement
-      label: Recruitment
+      label: A project
+    - value: equipe
+      label: A team
     - value: autre
       label: Other
-  offre: Offer (optional)
-  offre_unknown: I don't know yet
   message: Message
   message_err: Please describe what you need in a few words.
   submit: Send my request
   sending: "Sending…"
   subject: New request via alejandro-is.me
-  success: "Thank you, I have received your request. I'll reply within 48 working hours. Meanwhile, here is <a href=\"/en/services/#process\" class=\"about-link\">how it works</a>."
+  success: "Thank you, I have received your request. I'll reply within 2 working days."
   error: "Your message could not be sent. It is still here: try again in a moment, or email me directly at <a href=\"mailto:ale.amaro.m@proton.me\" class=\"about-link\">ale.amaro.m@proton.me</a>."
   privacy: "Your data is only used to answer your request. It is kept for 12 months, then deleted. To access or delete it, email me at ale.amaro.m@proton.me. Details in the <a href=\"/mentions-legales.html\" class=\"about-link\" hreflang=\"fr\" lang=\"fr\">mentions légales</a>."

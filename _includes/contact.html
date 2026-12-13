@@ -54,17 +54,6 @@
       </div>
 
       <div class="form-group">
-        <label for="cf-offre">{{ ct.offre }}</label>
-        <select id="cf-offre" name="offre">
-          <option value="ne-sais-pas">{{ ct.offre_unknown }}</option>
-          {%- for o in site.data.offers.list %}
-          {%- assign oc = o[page.lang] | default: o.fr %}
-          <option value="{{ o.id }}" data-demande="{% if o.block == 'agences' %}agence{% else %}projet{% endif %}">{{ oc.title | strip_html }}</option>
-          {%- endfor %}
-        </select>
-      </div>
-
-      <div class="form-group">
         <label for="cf-message">{{ ct.message }}</label>
         <textarea id="cf-message" name="message" required aria-describedby="cf-message-error" data-msg-empty="{{ ct.message_err }}"></textarea>
         <p class="form-error" id="cf-message-error" hidden></p>
