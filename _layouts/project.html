@@ -85,6 +85,17 @@ layout: default
   <div class="case-c-wrap c-body">
     {{ content }}
   </div>
+  {%- comment -%} Real quotes about this project (_data/testimonials.yml); nothing is rendered without one. {%- endcomment -%}
+  {%- assign slug = page.path | split: "/" | last | replace: ".md", "" -%}
+  {%- assign quotes = site.data.testimonials | where: "project", slug | where: "show", true | where_exp: "q", "q.quote != ''" | where_exp: "q", "q.name != ''" -%}
+  {%- for q in quotes %}
+  <div class="case-c-wrap">
+    <blockquote class="case-quote" lang="{{ q.lang }}">
+      <p>{{ q.quote }}</p>
+      <footer>{{ q.name }}, {% include bi.html fr=q.role.fr en=q.role.en %}</footer>
+    </blockquote>
+  </div>
+  {%- endfor %}
   {%- if next_p %}
   <a class="c-next" href="{{ next_p.url }}">
     <span class="c-next-label">{% include label.html key="next_project" %}</span>

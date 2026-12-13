@@ -1,8 +1,32 @@
-# Real testimonials only, with the person's name and permission.
-# While this list is empty, the testimonials section is not rendered at all.
-# Format:
-# - name: Prénom Nom
-#   role: Fonction, Entreprise
-#   lang: fr            # language of the quote
-#   quote: "…"
-[]
+# Real quotes only, with the person's name and WRITTEN permission.
+# Shown on the home page ("Ils ont travaillé avec moi") and on the page of the project.
+# An entry is rendered only with show: true AND a quote AND a name. With none, the
+# section does not exist in the page at all.
+#
+# TODO Ale: citation réelle + accord écrit, for each entry below. Then show: true.
+#   project: file name in _projects/, without .md
+#   quote:   the quote, word for word ("[Citation]")
+#   name:    Prénom Nom
+#   role:    the role on the project; check or complete the example
+#   lang:    language of the quote (fr, en, es)
+
+- project: spin_app
+  show: false
+  quote: ""
+  name: ""
+  role: { fr: "développeur back-end, Spin App", en: "back-end developer, Spin App" }
+  lang: fr
+
+- project: workpics
+  show: false
+  quote: ""
+  name: ""
+  role: { fr: "[rôle], WorkPics", en: "[role], WorkPics" }
+  lang: fr
+
+- project: bedizen
+  show: false
+  quote: ""
+  name: ""
+  role: { fr: "[rôle], BEDiZEN", en: "[role], BEDiZEN" }
+  lang: fr

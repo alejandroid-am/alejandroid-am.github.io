@@ -1,18 +1,19 @@
 {%- comment -%}
-  Testimonials: renders nothing until _data/testimonials.yml holds real,
-  named, approved quotes. Param: include.title
+  "Ils ont travaillé avec moi" on the home page. Renders nothing until
+  _data/testimonials.yml holds at least one entry with show: true and a quote.
+  Param: include.lang
 {%- endcomment -%}
-{%- assign items = site.data.testimonials -%}
+{%- assign h = site.data.home[include.lang] | default: site.data.home.fr -%}
+{%- assign items = site.data.testimonials | where: "show", true | where_exp: "q", "q.quote != ''" | where_exp: "q", "q.name != ''" -%}
 {%- if items and items.size > 0 %}
-<section id="testimonials" class="section reveal" aria-labelledby="testimonials-title">
-  <h2 class="section-title" id="testimonials-title">{{ include.title }}</h2>
-  <div class="testimonial-grid">
-    {%- for item in items %}
-    <figure class="testimonial"{% if item.lang %} lang="{{ item.lang }}"{% endif %}>
-      <blockquote><p>{{ item.quote }}</p></blockquote>
-      <figcaption><strong>{{ item.name }}</strong>{% if item.role %}, {{ item.role }}{% endif %}</figcaption>
-    </figure>
-    {%- endfor %}
-  </div>
+<section class="section" aria-labelledby="people-title">
+  <h2 class="h2" id="people-title">{{ h.people_title }}</h2>
+  {%- for item in items %}
+  <blockquote class="case-quote"{% if item.lang != include.lang %} lang="{{ item.lang }}"{% endif %}>
+    <p>{{ item.quote }}</p>
+    {%- assign role = item.role[include.lang] | default: item.role.fr %}
+    <footer lang="{{ include.lang }}">{{ item.name }}, {{ role }}</footer>
+  </blockquote>
+  {%- endfor %}
 </section>
 {%- endif %}

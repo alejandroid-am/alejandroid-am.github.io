@@ -12,9 +12,9 @@
    4. Header, menu and FR / EN
    5. Footer, email copy
    6. Shared pieces (headings, buttons, lit words, reveal)
-   7. Home (hero, scene, offers, rail, contact)
-   8. Offer rows (home + /services/)
-   9. Services
+   7. Home (hero, figures, rail, contact)
+   8. Offer rows (archived)
+   9. Services (archived)
   10. Projects page and locked projects
   11. About and timeline
   12. Contact form
@@ -22,6 +22,7 @@
   14. Case-study includes (_includes/case/)
   15. Small screens
   16. Reduced motion
+  17. Figures, project winks, tool steps
 =================================================================
 */
 
@@ -301,6 +302,7 @@ body.is-legacy { --mk-ink: url("/assets/img/strokes/marker-line-ink-legacy.svg")
 /* All the variants in one grid cell: the widest reserves the width, only .is-on is visible */
 .h1-stack { display: inline-grid; }
 .h1-word { grid-area: 1 / 1; justify-self: start; visibility: hidden; }
+.h1-word::before { content: attr(data-w); }
 .h1-word.is-on { visibility: visible; }
 /* The yellow bar under the swap line: an irregular marker line */
 /* Yellow marker line drawn OVER the letters (pseudo-element above the text, not a background) */
@@ -321,24 +323,6 @@ html:not(.js) .h1-hint { visibility: hidden; }
 .hero-in:nth-child(4) { animation-delay: .24s; }
 @keyframes hero-in { from { opacity: .01; transform: translateY(14px); } }
 
-.scene { min-height: 150vh; padding: 14vh var(--pad); border-top: 1px solid var(--line); }
-.scene-pin { position: sticky; top: calc(30vh - 44px); }
-/* Two steps: one under the other by default; stacked in one cell on desktop with motion,
-   step 2 fading in when step 1 is fully lit (site.js sets .at-2) */
-.lit-step { margin: 0; }
-.lit-step + .lit-step { margin-top: .6em; }
-@media (min-width: 861px) {
-  .scene:has(.lit-step + .lit-step) { min-height: 220vh; }
-  .js-motion .lit-steps { display: grid; }
-  .js-motion .lit-step { grid-area: 1 / 1; margin: 0; transition: opacity .35s; }
-  .js-motion .lit-steps:not(.at-2) .lit-step + .lit-step,
-  .js-motion .lit-steps.at-2 .lit-step:first-child { opacity: 0; }
-}
-
-.home-offers { padding: 104px var(--pad) 88px; border-top: 1px solid var(--line); }
-.home-offers .after { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; font-size: 15px; color: var(--mute); }
-.home-offers .after-more { margin-top: 14px; gap: 6px 10px; }
-
 /* Projects rail. Default: native horizontal scroller with scroll-snap.
    Wide screens with motion allowed: pinned + translateX (site.js), with a short
    vertical distance per card. Never hijacks the wheel. */
@@ -350,7 +334,7 @@ html:not(.js) .h1-hint { visibility: hidden; }
 .rail-track { list-style: none; margin: 0; padding: 0 var(--pad) 8px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .rail-item { position: relative; flex: 0 0 min(80vw, 820px); scroll-snap-align: start; }
 .rail-card { display: block; text-decoration: none; color: inherit; }
-.rail-media { position: relative; aspect-ratio: 16 / 10; background: var(--bg-2); overflow: hidden; }
+.rail-media { display: block; position: relative; aspect-ratio: 16 / 10; background: var(--bg-2); overflow: hidden; }
 .rail-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .rail-card:hover .rail-media img { transform: scale(1.025); }
 .rail-cap { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; padding-top: 14px; align-items: baseline; }
@@ -390,7 +374,7 @@ html:not(.js) .h1-hint { visibility: hidden; }
 .home-contact .display { margin-bottom: 20px; }
 .home-contact .lead { margin-bottom: 28px; }
 
-/* 8. Offer rows ------------------------------------------------ */
+/* 8. Offer rows (archived with /services/, see _archive/services/README.md) ------------------------------------------------ */
 .olist { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--line-strong); }
 .orow { position: relative; border-bottom: 1.5px solid var(--line-strong); }
 .orow-head {
@@ -428,7 +412,7 @@ details.orow[open] .o-arrow::before { transform: rotate(45deg); }
 /* On the yellow card a yellow highlight would be invisible: the stroke is dark and the highlight cream */
 .orow.is-featured .btn { --stroke: var(--on-y); --fg: var(--y); --glow: var(--bg); --fg-on: var(--ink); }
 
-/* 9. Services -------------------------------------------------- */
+/* 9. Services (archived, see section 8) -------------------------------------------------- */
 .svc-block { padding: 72px var(--pad) 24px; }
 .svc-block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
 .svc-block-head h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -.03em; }
@@ -781,9 +765,7 @@ html.no-js .case-c .carousel-btn, html.no-js .case-c .carousel-counter { display
   body.is-legacy .site-header-inner { padding-block: 10px 0; }
 
   .home-hero { min-height: 0; padding-top: 48px; }
-  /* Phones and tablets: no word reveal, no sticky (the sentence is simply shown) */
-  .scene { min-height: 0; padding-block: 64px; }
-  .scene-pin { position: static; }
+  /* Phones and tablets: no word reveal (the sentence is simply shown) */
   .js-motion .lit .w { color: var(--ink); transition: none; }
   .orow-head { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 6px 14px; padding-inline: 8px; }
   .o-short { grid-column: 2 / -1; grid-row: 2; }
@@ -812,7 +794,7 @@ html.no-js .case-c .carousel-btn, html.no-js .case-c .carousel-counter { display
   .case-c .carousel-counter { order: 2; position: static; transform: none; width: 100%; text-align: center; }
   .case-c .prev-btn { order: 3; margin-right: auto; }
   .case-c .next-btn { order: 4; margin-left: auto; }
-  .section, .home-offers, .home-contact, .svc-end { padding-block: 80px; }
+  .section, .home-contact, .svc-end { padding-block: 80px; }
 }
 @media (max-width: 380px) {
   .site-logo { font-size: 15px; }
@@ -860,3 +842,70 @@ html.no-js .case-c .carousel-btn, html.no-js .case-c .carousel-counter { display
 .case-pair.is-match > .case-video { display: grid; align-items: center; background: #fff; margin: 0; }
 .case-pair.is-match .case-video-box { width: 100% !important; }
 .case-pair.is-match .case-video video { background: #fff; }
+
+/* 17. Figures, project winks, tool steps ----------------------- */
+/* Home figures. At rest (no JS, reduced motion) everything is drawn. With motion: the line
+   draws itself, the number slides in, then the marker stroke. The text is never hidden. */
+.figures { overflow-x: clip; }   /* the numbers slide in from 28 px to the right */
+.figures .big { margin-bottom: clamp(48px, 7vw, 96px); }
+.figs { list-style: none; margin: 0; padding: 0; }
+.fig { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px 56px; align-items: center; padding: 36px 0; }
+.fig::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--line-strong); transform-origin: left; }
+.fig-n { font-size: clamp(34px, 5vw, 76px); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; }
+.fig-n > span { white-space: nowrap; }
+.fig-to { padding-bottom: .08em; background: url("/assets/img/strokes/marker-line-y.svg") no-repeat 0 100% / 100% .16em; }
+.fig-text { font-size: clamp(18px, 1.6vw, 21px); color: var(--mute); max-width: 44ch; }
+.figs-more { margin-top: 20px; }
+.js-motion .fig::before { transform: scaleX(0); transition: transform .6s var(--ease); }
+.js-motion .fig-n { transform: translateX(28px); transition: transform .5s var(--ease) .1s; }
+.js-motion .fig-to { background-size: 0 .16em; transition: background-size .5s cubic-bezier(.45, .05, .35, 1) .4s; }
+.js-motion .fig.is-in::before { transform: none; }
+.js-motion .fig.is-in .fig-n { transform: none; }
+.js-motion .fig.is-in .fig-to { background-size: 100% .16em; }
+
+.card-status { color: var(--ink); font-weight: 600; }
+
+/* Project winks (_includes/wink.html): one movement each, once, never a loop */
+.prow-media { position: relative; }
+.wink { position: absolute; right: 0; top: 0; z-index: 1; display: grid; place-items: center; min-width: 76px; height: 68px; padding: 10px 12px; background: var(--bg); color: var(--ink); pointer-events: none; }
+.wink svg { width: auto; height: 46px; max-width: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; overflow: visible; }
+.wink .wink-fill { fill: var(--y); }
+.wink .wink-ink { fill: currentColor; }
+.wink .wink-y { fill: var(--y); }
+.wink-move { transform-box: fill-box; transform-origin: center; }
+.wink--progress { align-content: center; gap: 8px; padding-inline: 14px; }
+.wink-text { font-size: 15px; font-weight: 700; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.wink-bar { width: 100%; height: 10px; border: 2px solid currentColor; }
+.wink-bar > span { display: block; height: 100%; background: var(--y); transform-origin: left; }
+.js-motion .wink-bar > span { transform: scaleX(0); }
+.js-motion .wink.is-in .wink-bar > span { transform: none; transition: transform .6s cubic-bezier(.45, .05, .35, 1) .2s; }
+.js-motion .wink--glasses.is-in .wink-move { animation: wink-glasses .6s ease-in-out .2s; }
+.js-motion .wink--wheel.is-in .wink-move { animation: wink-turn .6s var(--ease) .2s; }
+.js-motion .wink--reel.is-in .wink-move { animation: wink-turn .6s ease-in-out .2s; }
+/* One slow breath (out, in, out), then still: under the 5 s of WCAG 2.2.2 */
+.js-motion .wink--breath.is-in .wink-move { animation: wink-breath 4s ease-in-out .2s; }
+/* Camera shutter: one solid blink over the picture, no fade, one single time */
+.wink--shutter::after { content: ""; position: absolute; right: 0; top: 0; width: 100vw; height: 100vh; background: var(--bg); visibility: hidden; }
+.js-motion .wink--shutter.is-in::after { animation: wink-shutter .2s step-end .3s; }
+@keyframes wink-glasses { 50% { transform: perspective(160px) rotateY(48deg); } }
+@keyframes wink-turn { from { transform: rotate(-180deg); } }
+@keyframes wink-breath { 50% { transform: scale(.25); } }
+@keyframes wink-shutter { 0%, 60% { visibility: visible; } 61%, 100% { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .fig::before, .fig-n, .fig-to, .wink *, .wink::after { animation: none !important; transition: none !important; }
+}
+
+/* In-House Tools: problem / what I did / result */
+.tool-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 0 0 clamp(32px, 4vw, 56px); border-top: 1px solid var(--line-strong); }
+.tool-steps > div { padding: 16px 0 0; }
+.tool-steps dt { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.tool-steps dd { margin: 0; color: var(--mute); max-width: 40ch; }
+.tool-steps .is-result dd { color: var(--ink); font-weight: 600; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.3; }
+@media (max-width: 860px) {
+  .fig { grid-template-columns: 1fr; padding: 28px 0; }
+  .tool-steps { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 600px) {
+  .wink { height: 58px; min-width: 64px; padding: 8px 10px; }
+  .wink svg { height: 38px; }
+}

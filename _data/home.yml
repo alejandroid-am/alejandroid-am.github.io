@@ -1,39 +1,41 @@
 # Home page copy (FR is the source text). Everything here is editable.
-# The process ("Comment ça se passe") now lives on /services/ (services_page.yml).
+# Tone: first person, speaking to the reader ("vous" / "you"), short sentences, facts only.
 
 fr:
   # H1: three lines, the third one interchangeable (no final full stop). The first
   # variant is the one in the HTML (no JS, search engines) and the accessible name.
   # Hover (mouse), a click / tap on the line, or the hint button shows the next one.
-  # fit: width in em of the widest line (line1 here = 9.06 em with Bricolage 800),
+  # fit: width in em of the widest line (line1 here = 11.07 em with Bricolage 800),
   # plus a small margin. The H1 size is the container width / fit, so line 1 never
   # breaks and the third line stays the third line. Re-measure if you change a text
   # (site.js shrinks the H1 anyway if a line would not fit).
   h1:
-    line1: "Designer web et UX/UI,"
-    line2: je conçois
-    words: [des interfaces claires, des boutiques en ligne, des sites vitrines, des applications, des outils sur mesure, des visuels]
-    fit: 9.25
+    line1: "Designer produit & marque,"
+    line2: je conçois et je construis
+    words: [des interfaces claires, des identités de marque, des outils sur mesure, des visuels]
+    fit: 11.2
     hint: Survolez ou cliquez la dernière ligne.
     next_label: Afficher une autre fin de phrase
   # Factual sentence (who, what, where, for whom), visible for visitors and search engines.
-  value: "Alejandro Amaro Mendoza, à Strasbourg. Boutiques en ligne (PrestaShop, WordPress), sites vitrines, applications mobiles, outils sur mesure. En français, in English, en español."
-  offers_btn: Voir les offres
-  about_btn: Parcours et compétences
-  # One scene, two steps: the words of step 1 light up while scrolling, then step 2
-  # takes its place and lights up (desktop). Both are in the HTML; without JS, with
-  # reduced motion and on phones / tablets they are shown one under the other, fully lit.
-  # Each step must make sense on its own. Plain text only (no HTML).
-  scene_label: Le point de départ
-  scene:
-    - "Une boutique peut être très belle et perdre des visiteurs entre la fiche produit, le panier et le paiement."
-    - "Pareil pour une appli ou un site. J'examine chaque étape du visiteur et je la rends plus claire."
-  what_title: Ce que je fais pour vous
-  what_all: Voir toutes les offres
-  # Discreet line under the home offers (no price), links to the contact page like the main CTA
-  more_q: "Une application, un outil ou des visuels&nbsp;?"
-  more_link: Parlons-en.
-  vat: "TVA non applicable, art. 293 B du CGI."
+  value: "Je m'appelle Alejandro, je vis à Strasbourg. Je conçois des interfaces, des identités de marque et des outils internes qui font gagner du temps aux équipes, et je les construis jusqu'au bout. Je travaille en français, <span lang=\"en\">in English</span>, <span lang=\"es\">en español</span>."
+  projects_btn: Voir les projets
+  cv_btn: Télécharger le CV
+  # Three figures. Facts given by Ale: do not round, do not add. from / to: the part
+  # after the arrow gets the marker stroke. figures_intro: plain text only (no HTML),
+  # its words light up while scrolling (desktop).
+  figures_title: En chiffres
+  figures_intro: "Vous êtes ici pour voir ce que je fais. Le voici, en trois chiffres."
+  figures:
+    - from: "1-2&nbsp;h"
+      to: "10&nbsp;min"
+      text: "C'est le temps d'une réception fournisseurs, avant et après mon outil d'import de fichiers. Il contrôle aussi les anomalies."
+    - to: "~600&nbsp;€/an"
+      text: "C'est ce que coûtait un abonnement SaaS. J'ai construit un moteur de recherche e-commerce sur mesure qui le remplace."
+    - from: "30-45"
+      to: "10-15&nbsp;min"
+      text: "C'est le temps pour faire un visuel, avant et après mon générateur. La charte (couleurs, typographie) est déjà dedans, même si vous n'êtes pas designer."
+  figures_link: "Voir ce que j'ai construit, et pourquoi"
+  people_title: Ils ont travaillé avec moi
   projects_title: Projets
   projects_all: Voir tous les projets
   # How many projects the home rail shows (by home_order); the last card links to /projets/
@@ -41,28 +43,32 @@ fr:
   case_label: "Voir l'étude de cas %s"
   cover_alt: "Couverture du projet %s"
   contact_btn: Écrire via le formulaire
-  contact_btn_mail: Me contacter      # used while form_enabled is false
+  contact_btn_mail: M'écrire      # used while form_enabled is false
 
 en:
   h1:
-    line1: "Web and UX/UI designer,"
-    line2: I create
-    words: [clear interfaces, online shops, showcase sites, mobile apps, custom tools, visuals]
-    fit: 9.95   # widest line = line1, 9.76 em
+    line1: "Product & brand designer,"
+    line2: I design and build
+    words: [clear interfaces, brand identities, custom tools, visuals]
+    fit: 10.7
     hint: Hover over or click the last line.
     next_label: Show another ending
-  value: "Alejandro Amaro Mendoza, based in Strasbourg. Online shops (PrestaShop, WordPress), showcase sites, mobile apps, custom tools. En français, in English, en español."
-  offers_btn: See the offers
-  about_btn: Background and skills
-  scene_label: The starting point
-  scene:
-    - "A shop can look great and still lose people between the product page, the cart and the checkout."
-    - "The same goes for an app or a website. I look at each step a visitor takes, and I make it clearer."
-  what_title: What I do for you
-  what_all: See all offers
-  more_q: An app, a tool or visuals?
-  more_link: "Let's talk."
-  vat: "VAT not applicable, art. 293 B of the French tax code (CGI)."
+  value: "I'm Alejandro, based in Strasbourg. I design interfaces, brand identities and internal tools that save teams time, and I build them all the way through. I work in French, in English and in Spanish."
+  projects_btn: See the projects
+  cv_btn: Download my CV
+  figures_title: In numbers
+  figures_intro: "You're here to see what I do. Here it is, in three numbers."
+  figures:
+    - from: "1-2&nbsp;h"
+      to: "10&nbsp;min"
+      text: "That's the time one supplier intake takes, before and after my file import tool. It checks for anomalies too."
+    - to: "~€600/year"
+      text: "That's what a SaaS subscription cost. I built a custom e-commerce search engine that replaces it."
+    - from: "30-45"
+      to: "10-15&nbsp;min"
+      text: "That's the time it takes to make a visual, before and after my generator. The brand guidelines (colours, typography) are built in, even if you're not a designer."
+  figures_link: See what I built, and why
+  people_title: People I've worked with
   projects_title: Selected Work
   projects_all: View all projects
   rail_limit: 4

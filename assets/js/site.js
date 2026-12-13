@@ -9,7 +9,8 @@
    5. Words that light up with the scroll
    6. Projects rail (pinned, short vertical distance per card)
    7. Timeline (About)
-   9. Open the <details> targeted by the URL hash (/services/#revue-ux)
+   8. Home figures and project cards: one short movement when seen
+   9. Open the <details> targeted by the URL hash
   10. Image carousel (case studies)
   11. Footer signature (drawn once per visit)
 =================================================================
@@ -108,13 +109,29 @@
   }
 
   /* 4. Home H1: the third line is interchangeable ----------------
-     The variants are stacked in the HTML (width reserved, no shift); only .is-on shows.
+     The HTML holds the first variant as plain text (one whole sentence). Here the variants
+     of data-words are stacked in one grid cell (width reserved, no shift), only .is-on shows.
+     Their text is drawn by CSS from data-w inside an aria-hidden box, and the first variant
+     stays as sr-only text: the DOM text is always one sentence, never repeated.
      Mouse hover (after 120 ms), a click / tap on the line, or the hint button (keyboard)
-     shows the next one. The accessible name never changes (sr-only first variant). */
-  const swap = document.querySelector(".h1-swap");
+     shows the next one. */
+  const swap = document.querySelector(".h1-swap[data-words]");
   if (swap) {
     const h1 = swap.closest("h1");
-    const items = [...swap.querySelectorAll(".h1-word")];
+    const said = document.createElement("span");
+    said.className = "sr-only";
+    said.textContent = swap.textContent.trim();
+    const stack = document.createElement("span");
+    stack.className = "h1-stack";
+    stack.setAttribute("aria-hidden", "true");
+    const items = swap.dataset.words.split("|").map((word, k) => {
+      const el = document.createElement("span");
+      el.className = "h1-word" + (k ? "" : " is-on");
+      el.dataset.w = word;
+      stack.append(el);
+      return el;
+    });
+    swap.replaceChildren(said, stack);
     const nextBtn = document.querySelector("[data-h1-next]");
     let i = Math.max(0, items.findIndex((w) => w.classList.contains("is-on"))), timer = 0;
     const show = (n) => {
@@ -230,6 +247,21 @@
       moveRail();
     });
   };
+  /* 8. Home figures (.fig) and the small drawings of the project cards (.wink):
+     .is-in is added once, when the element is in view; the movement is in site.css (17).
+     With reduced motion nothing is added and nothing moves: the CSS shows the end state. */
+  const seen = document.querySelectorAll("[data-seen]");
+  if (!reduce && seen.length) {
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.classList.add("is-in");
+      }), { threshold: 0.9 });
+      seen.forEach((el) => io.observe(el));
+    } else seen.forEach((el) => el.classList.add("is-in"));
+  }
+
   if (lits.length || rail || tl) {
     measureRail();
     addEventListener("scroll", onScroll, { passive: true });

@@ -1,57 +1,42 @@
 {%- assign h = site.data.home[page.lang] | default: site.data.home.fr -%}
 {%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.fr -%}
-{%- assign ui = site.data.offers.ui[page.lang] | default: site.data.offers.ui.fr -%}
+{%- if page.lang == 'en' %}{% assign cv_pdf = site.cv_pdf_en | default: site.cv_pdf_fr %}{% else %}{% assign cv_pdf = site.cv_pdf_fr %}{% endif -%}
 {%- assign ct = site.data.contact[page.lang] | default: site.data.contact.fr -%}
 
-<!-- Hero: three lines, the third one interchangeable (site.js). Every variant is in the
-     HTML, stacked in one grid cell (the widest one reserves the width: no layout shift).
-     The stack is aria-hidden; the accessible name always ends with the first variant
-     (sr-only copy). Without JS the first variant stays and the hint is invisible. -->
+<!-- Hero: three lines, the third one interchangeable. The HTML holds ONE whole sentence
+     (first variant); site.js adds the others as decoration (data-words), so screen readers
+     and text extraction always get that single sentence. -->
 <section class="home-hero" aria-labelledby="home-h1">
   <h1 class="display hero-h1 hero-in" id="home-h1" style="--h1-fit: {{ h.h1.fit | default: 9.5 }}">
     <span class="h1-line">{{ h.h1.line1 }}</span>
     <span class="h1-line">{{ h.h1.line2 }}</span>
-    <span class="h1-line h1-swap"><span class="sr-only">{{ h.h1.words | first }}</span><span class="h1-stack" aria-hidden="true">
-      {%- for w in h.h1.words %}<span class="h1-word{% if forloop.first %} is-on{% endif %}">{{ w }}</span>{% endfor -%}
-    </span></span>
+    <span class="h1-line h1-swap" data-words="{{ h.h1.words | join: '|' | escape }}">{{ h.h1.words | first }}</span>
   </h1>
   <p class="h1-tools hero-in"><button type="button" class="h1-hint" data-h1-next aria-label="{{ h.h1.next_label }}">{{ h.h1.hint }}</button></p>
   <p class="value hero-in">{{ h.value }}</p>
   <p class="btn-row hero-in">
-    <a href="{{ ui.services }}" class="btn">{{ h.offers_btn }}</a>
-    <a href="{{ t.about_url }}" class="btn btn-ghost">{{ h.about_btn }}</a>
+    <a href="{{ t.projects_url }}" class="btn">{{ h.projects_btn }}</a>
+    {%- if cv_pdf and cv_pdf != "" %}
+    <a href="{{ cv_pdf }}" class="btn btn-ghost" download>{{ h.cv_btn }}<span class="sr-only"> (PDF)</span></a>
+    {%- endif %}
   </p>
 </section>
 
-<!-- One scene in two steps (h.scene): the sentences stay in place while their words light up;
-     on desktop with motion, step 2 replaces step 1 in the same spot (both stacked in one grid
-     cell, so nothing moves). Without JS / reduced motion / phones: one under the other, lit. -->
-<section class="scene" aria-labelledby="scene-label">
-  <!-- Label and sentence share ONE sticky box, so they stick and leave together (no overlap) -->
-  <div class="scene-pin">
-    <p class="chap" id="scene-label">{{ h.scene_label }}</p>
-    <div class="lit lit-steps">
-      {%- for step in h.scene %}
-      <p class="big lit-step">{% include lit.html text=step %}</p>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- Three offers; the full list, details and process are on /services/ -->
-{%- assign home_offers = site.data.offers.list | where: "home", true %}
-<section class="home-offers" aria-labelledby="offers-title">
-  <h2 class="h2" id="offers-title">{{ h.what_title }}</h2>
-  <ul class="olist">
-    {%- for o in home_offers %}
-    {%- capture num %}{{ forloop.index | prepend: "0" | slice: -2, 2 }}{% endcapture %}
-    {% include offer-row.html offer=o lang=page.lang num=num mode="home" %}
+<!-- Three figures (h.figures). The sentence lights up word by word with the scroll; each
+     line draws itself when it comes into view, then the marker stroke under the result
+     (site.js, .is-in). The text never depends on it. -->
+<section class="section figures" aria-labelledby="figures-title">
+  <h2 class="h2" id="figures-title">{{ h.figures_title }}</h2>
+  <p class="big lit">{% include lit.html text=h.figures_intro %}</p>
+  <ul class="figs">
+    {%- for f in h.figures %}
+    <li class="fig" data-seen>
+      <p class="fig-n">{% if f.from %}<span>{{ f.from }} →</span> {% endif %}<span class="fig-to">{{ f.to }}</span></p>
+      <p class="fig-text">{{ f.text }}</p>
+    </li>
     {%- endfor %}
   </ul>
-  <p class="after"><a href="{{ ui.services }}" class="link-arrow">{{ h.what_all }}<span aria-hidden="true"> →</span></a><span>{{ h.vat }}</span></p>
-  {%- if h.more_q %}
-  <p class="after after-more">{{ h.more_q }} <a href="{{ t.contact_url }}" class="link-arrow">{{ h.more_link }}<span aria-hidden="true">&nbsp;→</span></a></p>
-  {%- endif %}
+  <p class="figs-more"><a href="/projects/in-house-tools/" class="link-arrow">{{ h.figures_link }}<span aria-hidden="true"> →</span></a></p>
 </section>
 
 <!-- Projects rail: projects with home_order (not hide_from_home), first rail_limit,
@@ -75,6 +60,8 @@
     </ul>
   </div>
 </section>
+
+{% include testimonials.html lang=page.lang %}
 
 <section class="home-contact" aria-labelledby="contact-title">
   <h2 class="display" id="contact-title">{{ ct.title }}</h2>
