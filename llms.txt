@@ -1,14 +1,13 @@
 # alejandro-is.me
 
-> Personal portfolio of Alejandro Amaro Mendoza, web and UX/UI designer based in Strasbourg, France: online shops (PrestaShop, WordPress), showcase sites, mobile apps and custom tools. FR, EN, ES.
+> Personal portfolio of Alejandro Amaro Mendoza, product & brand designer based in Strasbourg, France: interfaces, brand identities and custom tools. FR, EN, ES.
 
 ## Site Structure
 
-- **Homepage** (`/`, English at `/en/`): short landing with hero, three offers, a projects rail and contact.
-- **Services** (`/services/`, `/en/services/`): offers with prices and how a project works.
+- **Homepage** (`/`, English at `/en/`): short landing with hero, three figures, a projects rail and contact.
 - **Projects** (`/projets/`, `/en/projects/`): list of all case studies.
 - **About** (`/a-propos/`, `/en/about/`): background, timeline, languages and skills.
-- **Contact** (`/contact/`, `/en/contact/`): contact form and email.
+- **Contact** (`/contact/`, `/en/contact/`): email, LinkedIn and Instagram.
 - **Case studies** (`/projects/<name>/`, in English):
   - Keep Breathing — Survival FPS made in 48 hours at Global Game Jam 2026; Alejandro was project lead, game designer, 3D artist and UI designer. Best Technical Achievement
   - BEDiZEN — Final project for the CCI Campus Alsace Web UX/UI Designer certification. Brand and UX/UI; v1 coded by hand, v2 built with AI on a 4-column grid Alejandro defined; database, hosting and WordPress set up by Alejandro

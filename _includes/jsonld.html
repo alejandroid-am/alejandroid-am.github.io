@@ -1,8 +1,6 @@
 {%- comment -%}
   One JSON-LD script per page (in <head>), as a @graph:
   - every page: WebSite + Person
-  - home and services: ProfessionalService (areaServed only, offers = the ones
-    visible on that page, prices read from _data/offers.yml)
   - case studies (not locked): CreativeWork
   - inner pages: BreadcrumbList
   NEVER put the postal address or a phone number here (nor in any meta tag).
@@ -10,9 +8,8 @@
 {%- endcomment -%}
 {%- assign page_lang = page.lang | default: site.lang | default: 'fr' -%}
 {%- assign base = site.url -%}
-{%- if page_lang == 'en' -%}{%- assign job = "Web and UX/UI designer" -%}{%- assign home_name = "Home" -%}{%- assign home_url = "/en/" -%}{%- else -%}{%- assign job = "Designer web et UX/UI" -%}{%- assign home_name = "Accueil" -%}{%- assign home_url = "/" -%}{%- endif -%}
+{%- if page_lang == 'en' -%}{%- assign job = "Product & brand designer" -%}{%- assign home_name = "Home" -%}{%- assign home_url = "/en/" -%}{%- else -%}{%- assign job = "Designer produit & marque" -%}{%- assign home_name = "Accueil" -%}{%- assign home_url = "/" -%}{%- endif -%}
 {%- assign is_home = false -%}{%- if page.url == "/" or page.url == "/en/" -%}{%- assign is_home = true -%}{%- endif -%}
-{%- assign is_services = false -%}{%- if page.url == "/services/" or page.url == "/en/services/" -%}{%- assign is_services = true -%}{%- endif -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,47 +30,8 @@
       "url": "{{ base }}/",
       "email": "mailto:{{ site.author.email }}",
       "sameAs": [{{ site.author.linkedin | jsonify }}{% if site.instagram_url != "" %}, {{ site.instagram_url | jsonify }}{% endif %}],
-      "knowsAbout": ["UX design", "UI design", "E-commerce", "PrestaShop", "WordPress", "Visual identity"]
+      "knowsAbout": ["Product design", "UX design", "UI design", "Brand identity", "Internal tools", "E-commerce"]
     }
-    {%- if is_home or is_services %},
-    {
-      "@type": "ProfessionalService",
-      "@id": "{{ base }}/#service",
-      "name": {% if page_lang == 'en' %}"Alejandro Amaro, web and e-commerce design"{% else %}"Alejandro Amaro, design web et e-commerce"{% endif %},
-      "url": "{{ page.url | absolute_url }}",
-      "description": {{ page.description | strip_html | jsonify }},
-      "founder": { "@id": "{{ base }}/#person" },
-      "email": "{{ site.author.email }}",
-      "areaServed": [
-        { "@type": "City", "name": "Strasbourg" },
-        { "@type": "AdministrativeArea", "name": "Alsace" },
-        { "@type": "Country", "name": "France" }
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": {% if page_lang == 'en' %}"Offers"{% else %}"Offres"{% endif %},
-        "itemListElement": [
-        {%- if is_home %}{% assign shown = site.data.offers.list | where: "home", true %}{% else %}{% assign shown = site.data.offers.list %}{% endif %}
-        {%- for o in shown %}
-        {%- assign oc = o[page_lang] | default: o.fr %}
-        {%- assign raw = o.fr.price | replace: "&nbsp;", "" | replace: " ", "" | downcase %}
-        {%- assign amount = raw | remove: "dès" | split: "€" | first %}
-        {%- assign unit = "" %}{% if raw contains "/mois" %}{% assign unit = "MON" %}{% elsif raw contains "/jour" %}{% assign unit = "DAY" %}{% endif %}
-          {
-            "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": {{ oc.title | strip_html | jsonify }} },
-            "priceSpecification": {
-              "@type": "{% if unit != "" %}UnitPriceSpecification{% else %}PriceSpecification{% endif %}",
-              {% if raw contains "dès" %}"minPrice"{% else %}"price"{% endif %}: {{ amount }},
-              "priceCurrency": "EUR"{% if unit != "" %},
-              "unitCode": "{{ unit }}"{% endif %}
-            }
-          }{% unless forloop.last %},{% endunless %}
-        {%- endfor %}
-        ]
-      }
-    }
-    {%- endif %}
     {%- if page.collection == 'projects' and page.locked != true %},
     {
       "@type": "CreativeWork",
@@ -84,7 +42,7 @@
       "image": "{{ page.cover_image | absolute_url }}",
       {%- endif %}
       {%- if page.year and page.year != "" %}
-      "dateCreated": "{{ page.year }}",
+      "dateCreated": "{{ page.year | replace: '-', '/' }}",
       {%- endif %}
       "inLanguage": "en",
       "creator": { "@id": "{{ base }}/#person" }

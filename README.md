@@ -8,11 +8,12 @@ Personal portfolio built with Jekyll and hosted on GitHub Pages.
 
 ```
 ├── _config.yml           # Jekyll configuration
-├── _data/                # All editable copy (FR + EN): home, offers, services, about, contact, i18n
-├── _includes/            # Page parts (home, services, about, contact, rows, cards)
+├── _data/                # All editable copy (FR + EN): home, about, contact, testimonials, i18n
+├── _includes/            # Page parts (home, about, contact, rows, cards, winks)
 │   └── case/             # Blocks for case studies: hero, figure, pair, video, palette, type, logo, quote, compare, detail
 ├── _layouts/             # default (chrome), project (case studies), redirect
 ├── _projects/            # One .md per case study (/projects/<name>/)
+├── _archive/             # Unpublished pages kept for later (services)
 ├── _plantillas/          # proyecto.md: commented template for a new project (not published)
 ├── _propuestas/          # Design proposals (not published)
 ├── assets/
@@ -23,7 +24,7 @@ Personal portfolio built with Jekyll and hosted on GitHub Pages.
 │   └── img/              # Images organized by project
 ├── tools/                # Standalone web tools + optimize-images.sh (excluded from the build)
 ├── index.html, en/       # Home FR / EN
-├── services/, projets/, a-propos/, contact/  (+ en/services/, en/projects/, en/about/, en/contact/)
+├── projets/, a-propos/, contact/  (+ en/projects/, en/about/, en/contact/)
 ├── cv/, portfolio.html, about.html, contact.html   # Redirects to the new pages
 └── mentions-legales.html
 ```

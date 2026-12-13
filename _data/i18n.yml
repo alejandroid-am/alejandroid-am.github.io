@@ -5,18 +5,19 @@
 
 fr:
   locale: fr_FR
-  site_title: Alejandro Amaro | Designer web et e-commerce
+  site_title: "Alejandro Amaro Mendoza · Designer produit & marque"
+  cv_note: "PDF, nouvelle fenêtre"
   home: /
   skip: Aller au contenu principal
   logo_label: Alejandro Amaro Mendoza, accueil
   nav_label: Navigation principale
   nav:
-    - label: Services
-      url: /services/
     - label: Projets
       url: /projets/
     - label: À propos
       url: /a-propos/
+    - label: CV          # the PDF of _config.yml (cv_pdf_fr), in a new tab
+      cv: true
     - label: Contact
       url: /contact/
   projects_url: /projets/
@@ -29,9 +30,9 @@ fr:
   hint_text: Ce site existe aussi en français.
   hint_go: Passer en français
   hint_stay: Rester en français
-  footer_title: Un projet, une question&nbsp;?
+  footer_title: "Si vous voulez en parler, écrivez-moi."
   footer_contact: Écrire via le formulaire
-  footer_contact_mail: Me contacter   # used while form_enabled is false
+  footer_contact_mail: M'écrire   # used while form_enabled is false
   footer_tools: Outils
   footer_legal: Mentions légales
   copy_btn: Copier
@@ -79,18 +80,19 @@ fr:
 
 en:
   locale: en_US
-  site_title: Alejandro Amaro | Web and e-commerce designer
+  site_title: "Alejandro Amaro Mendoza · Product & brand designer"
+  cv_note: "PDF, new window"
   home: /en/
   skip: Skip to main content
   logo_label: Alejandro Amaro Mendoza, home
   nav_label: Main navigation
   nav:
-    - label: Services
-      url: /en/services/
     - label: Projects
       url: /en/projects/
     - label: About
       url: /en/about/
+    - label: CV          # the PDF of _config.yml (cv_pdf_en), in a new tab
+      cv: true
     - label: Contact
       url: /en/contact/
   projects_url: /en/projects/
@@ -103,7 +105,7 @@ en:
   hint_text: This site is also available in English.
   hint_go: Switch to English
   hint_stay: Stay in English
-  footer_title: A project, a question?
+  footer_title: "If you want to talk about it, write to me."
   footer_contact: Write through the form
   footer_contact_mail: Get in touch   # used while form_enabled is false
   footer_tools: Tools

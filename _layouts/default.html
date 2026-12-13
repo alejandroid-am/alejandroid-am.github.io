@@ -19,15 +19,16 @@
 {%- assign html_lang = page_lang -%}{%- assign bilingual = false -%}
 {%- if page.collection == 'projects' and page.fr -%}{%- assign html_lang = 'fr' -%}{%- assign bilingual = true -%}{%- endif -%}
 {%- assign head_title = page.title -%}{%- if bilingual and page.fr.title -%}{%- assign head_title = page.fr.title -%}{%- endif -%}
-{%- comment -%} Title: seo_title if set; else "Page - site title" when it fits in 60 characters, else "Page - Alejandro Amaro". {%- endcomment -%}
+{%- comment -%} Title: seo_title if set; else "Page · Alejandro Amaro Mendoza · job title" (site_title, _data/i18n.yml). {%- endcomment -%}
 {%- if page.seo_title -%}{%- assign full_title = page.seo_title -%}
 {%- elsif page.title and page.title != 'Home' -%}
-{%- capture full_title %}{{ head_title }} - {{ site_title }}{% endcapture -%}
-{%- if full_title.size > 60 -%}{%- capture full_title %}{{ head_title }} - Alejandro Amaro{% endcapture -%}{%- endif -%}
+{%- capture full_title %}{{ head_title }} · {{ site.data.i18n[html_lang].site_title }}{% endcapture -%}
 {%- else -%}{%- assign full_title = site_title -%}{%- endif -%}
 {%- assign meta_desc = page.description | default: site.description -%}{%- if bilingual and page.fr.description -%}{%- assign meta_desc = page.fr.description -%}{%- endif -%}
-{%- assign meta_desc = meta_desc | strip_html | strip_newlines | truncate: 155 -%}
+{%- assign meta_desc = meta_desc | strip_html | strip_newlines | truncate: 155 | escape_once -%}
+{%- assign full_title = full_title | escape_once -%}
 {%- assign og_image = page.cover_image | default: page.image | default: '/assets/img/og-default.png' -%}
+{%- if og_image == '/assets/img/og-default.png' and page_lang == 'en' -%}{%- assign og_image = '/assets/img/og-default-en.png' -%}{%- endif -%}
 <html class="no-js" lang="{{ html_lang }}"{% if bilingual %} data-bilingual{% endif %}>
 <head>
   <meta charset="utf-8">
@@ -57,7 +58,7 @@
   <meta property="og:description" content="{{ meta_desc }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ og_image | absolute_url }}">
-  {%- if og_image == '/assets/img/og-default.png' %}
+  {%- if og_image contains '/assets/img/og-default' %}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   {%- endif %}
@@ -110,10 +111,18 @@
       <nav class="site-nav" aria-label="{{ t.nav_label }}">
         <ul>
           {%- for item in t.nav %}
+          {%- if item.cv %}
+          {%- comment -%} CV: the PDF in a new tab, announced to screen readers (cv_note) {%- endcomment -%}
+          {%- if page_lang == 'en' and swap_nav == false %}{% assign cv_url = site.cv_pdf_en | default: site.cv_pdf_fr %}{% else %}{% assign cv_url = site.cv_pdf_fr %}{% endif %}
+          {%- if cv_url and cv_url != "" %}
+          <li><a href="{{ cv_url }}"{% if swap_nav %} data-href-en="{{ site.cv_pdf_en | default: site.cv_pdf_fr }}"{% endif %} target="_blank" rel="noopener">{{ item.label }} <span class="sr-only"{% if swap_nav %} lang="fr" data-en="({{ nav_en.cv_note }})"{% endif %}>({{ nav_t.cv_note }})</span></a></li>
+          {%- endif %}
+          {%- continue %}
+          {%- endif %}
           {%- assign url = nav_t.nav[forloop.index0].url %}
           {%- assign current = false %}
           {%- if page.url == url %}{% assign current = true %}{% endif %}
-          {%- if forloop.index0 == 1 and page.collection == 'projects' %}{% assign current = true %}{% endif %}
+          {%- if forloop.index0 == 0 and page.collection == 'projects' %}{% assign current = true %}{% endif %}
           <li><a href="{{ url }}"{% if swap_nav %} data-href-en="{{ nav_en.nav[forloop.index0].url }}"{% endif %}{% if current %} aria-current="page"{% endif %}>{% if swap_nav %}<span lang="fr" data-en="{{ nav_en.nav[forloop.index0].label | escape }}">{{ nav_t.nav[forloop.index0].label }}</span>{% else %}{{ item.label }}{% endif %}</a></li>
           {%- endfor %}
         </ul>
