@@ -1,23 +1,21 @@
 # À propos (/a-propos/, /en/about/). The old /cv/ page is merged here.
 # Never write "17 ans d'expérience en e-commerce": the trade (since 2009) and
 # e-commerce (since 2019) are two separate facts.
-# The story stays in English (lang="en") until Ale translates it.
 
 fr:
   title: À propos
   # Factual sentence under the H1 (who, what, where, for whom).
-  intro: "Je suis Alejandro Amaro Mendoza, designer web et UX/UI à Strasbourg. Je conçois des boutiques en ligne, des sites vitrines, des applications mobiles, des outils sur mesure et des identités visuelles."
-  # Big sentence that lights up while scrolling.
-  phrase: "Suis-je la bonne personne pour votre projet&nbsp;? Voyons-le ensemble."
+  intro: "Je suis Alejandro Amaro Mendoza, designer produit & marque à Strasbourg. Je conçois des interfaces, des identités visuelles et des outils sur mesure, et je les construis."
+  # Big sentence next to the photo.
+  phrase: "Vous voulez savoir qui construit tout ça&nbsp;? Voici mon parcours."
   phrase_lang: fr
   photo_alt: "Photo d'Alejandro Amaro Mendoza"
-  story_lang: en
-  ai_note: "Je travaille avec l'IA, surtout Claude pour écrire le code. Le regard, le goût, les tests avec de vraies personnes et la responsabilité du résultat restent les miens."
+  ai_note: "Je conçois et je construis&nbsp;: l'IA est mon outil de production, les décisions restent les miennes."
+  drive: "Ce qui me motive&nbsp;: des projets utiles, qui ont du sens pour les gens qui les utilisent, en particulier dans la culture et l'éducation."
   timeline_title: Trajectoire
   timeline:
     - year: "2009"
-      title: Graphisme et 3D
-      text: "17 ans de métier, depuis 2009."
+      title: Graphisme et 3D depuis 2009
     - year: "2019"
       title: Sites e-commerce
       text: "WordPress, puis PrestaShop."
@@ -25,11 +23,11 @@ fr:
       title: "Global Game Jam&nbsp;: <span lang=\"en\">Best Technical Achievement</span>"
       text: "Le Shadok, Strasbourg."
     - year: "2026"
-      title: "Titre professionnel RNCP Concepteur designer UI"
+      title: "Titre professionnel RNCP Concepteur designer UI (niveau 6)"
       text: "CCI Campus Alsace, Strasbourg."
     - year: "Suite"
       title: "Et après ?"
-      text: "Ce n'est pas encore écrit. On l'écrit ensemble ?"
+      text: "Ce n'est pas encore écrit."
   languages_title: Langues
   languages: "Espagnol (langue maternelle), français (C1), anglais (C1)."
   skills_title: Compétences
@@ -45,17 +43,16 @@ fr:
 
 en:
   title: About
-  intro: "I'm Alejandro Amaro Mendoza, a web and UX/UI designer in Strasbourg. I design online shops, showcase sites, mobile apps, custom tools and visual identities."
-  phrase: "Am I the right person for your project? Let's find out."
+  intro: "I'm Alejandro Amaro Mendoza, a product & brand designer in Strasbourg. I design interfaces, visual identities and custom tools, and I build them."
+  phrase: "Want to know who builds all this? Here is my story."
   phrase_lang: en
   photo_alt: Photo of Alejandro Amaro Mendoza
-  story_lang: en
-  ai_note: "I work with AI, mostly Claude for writing code. The judgment, the taste, the testing with real people and the responsibility for the result stay with me."
+  ai_note: "I design and I build: AI is my production tool, the decisions stay mine."
+  drive: "What drives me: useful projects that mean something to the people who use them, especially in culture and education."
   timeline_title: Background
   timeline:
     - year: "2009"
-      title: Graphic design and 3D
-      text: "17 years in the trade, since 2009."
+      title: Graphic design and 3D since 2009
     - year: "2019"
       title: E-commerce websites
       text: "WordPress, then PrestaShop."
@@ -63,11 +60,11 @@ en:
       title: "Global Game Jam: Best Technical Achievement"
       text: "Le Shadok, Strasbourg."
     - year: "2026"
-      title: "French professional title (RNCP) <span lang=\"fr\">Concepteur designer UI</span>"
-      text: "CCI Campus Alsace, Strasbourg."
+      title: "<span lang=\"fr\">Titre professionnel RNCP Concepteur designer UI (niveau 6)</span>"
+      text: "French professional title in UI design, CCI Campus Alsace, Strasbourg."
     - year: "Next"
       title: "And then?"
-      text: "It isn't written yet. Want to write it with me?"
+      text: "It isn't written yet."
   languages_title: Languages
   languages: "Spanish (native), French (C1), English (C1)."
   skills_title: Skills
@@ -81,9 +78,13 @@ en:
   linkedin: LinkedIn profile
   cv_button: Download my CV
 
-# The story (Ale's current About text, unchanged). Same English text on both
-# versions. [[BORRADOR]] Ale rewrites it by hand.
+# The story: Ale's own English text (unchanged) and its French translation.
 story:
-  - "I don't have a standard background, and honestly? That's my biggest asset. My design process is shaped by a life of constant reinvention. I learned <strong>resilience</strong> in Cuba, <strong>business strategy</strong> in Chile where I co-founded <a href=\"https://somosarte.cl/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>Somos Arte</em></a> and built a community of 10,000+ people from scratch, and <strong>adaptability</strong> in France, where I moved for love and mastered a third language."
-  - "<strong>Why does this matter to you?</strong><br>Because I don't look at a project and just see colors and typography. Thanks to my entrepreneurial roots, I see business goals, constraints, and user needs."
-  - "I also code prototypes, model in Blender and define brand identities."
+  fr:
+    - "Je n'ai pas un parcours classique, et honnêtement&nbsp;? C'est mon plus grand atout. Ma façon de concevoir est marquée par une vie de réinvention constante. J'ai appris la <strong>résilience</strong> à Cuba, la <strong>stratégie d'entreprise</strong> au Chili, où j'ai cofondé <a href=\"https://somosarte.cl/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>Somos Arte</em></a> et construit à partir de zéro une communauté de plus de 10&nbsp;000 personnes, et l'<strong>adaptabilité</strong> en France, où je me suis installé par amour et où j'ai appris à maîtriser une troisième langue."
+    - "<strong>Pourquoi est-ce important pour vous&nbsp;?</strong><br>Parce que je ne regarde pas un projet en y voyant seulement des couleurs et de la typographie. Grâce à mes racines d'entrepreneur, je vois des objectifs d'entreprise, des contraintes et des besoins d'utilisateurs."
+    - "Je code aussi des prototypes, je modélise dans Blender et je définis des identités de marque."
+  en:
+    - "I don't have a standard background, and honestly? That's my biggest asset. My design process is shaped by a life of constant reinvention. I learned <strong>resilience</strong> in Cuba, <strong>business strategy</strong> in Chile where I co-founded <a href=\"https://somosarte.cl/\" target=\"_blank\" rel=\"noopener noreferrer\"><em>Somos Arte</em></a> and built a community of 10,000+ people from scratch, and <strong>adaptability</strong> in France, where I moved for love and mastered a third language."
+    - "<strong>Why does this matter to you?</strong><br>Because I don't look at a project and just see colors and typography. Thanks to my entrepreneurial roots, I see business goals, constraints, and user needs."
+    - "I also code prototypes, model in Blender and define brand identities."
