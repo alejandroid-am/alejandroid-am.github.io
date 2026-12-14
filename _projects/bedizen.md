@@ -8,7 +8,6 @@ result: Live website. Final project for the CCI Campus Alsace certification.
 tools: Figma, Illustrator, HTML/CSS, Tailwind CSS, PHP, MySQL, WordPress
 year: 2026
 home_order: 2
-wink: glasses
 last_modified_at: 2026-12-13
 categories: identity ux-ui frontend motion
 cover_image: /assets/img/bedizen-view.webp
@@ -66,6 +65,8 @@ brand_pdf: /assets/docs/bedizen-charte-graphique.pdf
 logos:
   - { src: /assets/img/BEDiZEN/bedizen_black.svg, alt: "BEDiZEN logo, black version on light", alt_fr: "Le logo BEDiZEN, version noire sur fond clair", bg: light, caption: "Logo" }
 ---
+<p class="c-cta"><a class="btn" href="http://alejandro.am.servd16161.odns.fr/" target="_blank" rel="noopener noreferrer"><span class="only-fr" lang="fr">Voir le site en ligne</span><span class="only-en" lang="en">Visit the Live Site</span> &rarr;</a></p>
+
 {% capture before %}{% include case/figure.html src="/assets/img/BEDiZEN/bedizen_web_v1.webp" w=1884 h=874 alt="BEDiZEN website version 1, minimal layout with large whitespace" alt_fr="La version 1 du site BEDiZEN, une mise en page minimale avec beaucoup d'espace blanc" %}{% endcapture %}
 {% capture after %}{% include case/figure.html src="/assets/img/BEDiZEN/bedizen_web_v2.webp" w=1896 h=872 alt="BEDiZEN website version 2, with a reworked navigation and a responsive layout" alt_fr="La version 2 du site BEDiZEN, avec une navigation retravaillée et une mise en page responsive" %}{% endcapture %}
 {% include case/compare.html title="A grid that holds the whole site" title_fr="Une grille qui tient tout le site" before_title="Version 1: coded by hand" before_title_fr="Version 1 : codée à la main" before_tag="HTML & CSS" before=before after_title="Version 2: built with AI on my grid" after_title_fr="Version 2 : construite avec l'IA sur ma grille" after_tag="Current Version" after_tag_fr="Version actuelle" after=after %}

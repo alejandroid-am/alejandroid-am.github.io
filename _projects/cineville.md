@@ -7,9 +7,8 @@ role: Art direction & graphic design
 role_short: Art Direction
 tools: Photoshop, Illustrator
 year: 2024
-home_order: 6
+home_order: 7
 hide_from_home: true
-wink: reel
 last_modified_at: 2026-12-13
 categories: illustration identity
 cover_image: /assets/img/cineville_view.webp

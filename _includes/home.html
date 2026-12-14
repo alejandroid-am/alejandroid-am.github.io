@@ -22,21 +22,38 @@
   </p>
 </section>
 
-<!-- Three figures (h.figures). The sentence lights up word by word with the scroll; each
-     line draws itself when it comes into view, then the marker stroke under the result
-     (site.js, .is-in). The text never depends on it. -->
-<section class="section figures" aria-labelledby="figures-title">
+<!-- One scene in two steps (h.scene): the sentences stay in place while their words light up;
+     on desktop with motion, step 2 replaces step 1 in the same spot (both stacked in one grid
+     cell, so nothing moves). Without JS / reduced motion / phones: one under the other, lit. -->
+<section class="scene" aria-labelledby="scene-label">
+  <!-- Label and sentence share ONE sticky box, so they stick and leave together (no overlap) -->
+  <div class="scene-pin">
+    <p class="chap" id="scene-label">{{ h.scene_label }}</p>
+    <div class="lit lit-steps">
+      {%- for step in h.scene %}
+      <p class="big lit-step">{% include lit.html text=step %}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Three figures, in the same rows as the former home offers -->
+<section class="home-offers" aria-labelledby="figures-title">
   <h2 class="h2" id="figures-title">{{ h.figures_title }}</h2>
-  <p class="big lit">{% include lit.html text=h.figures_intro %}</p>
-  <ul class="figs">
+  <ul class="olist">
     {%- for f in h.figures %}
-    <li class="fig" data-seen>
-      <p class="fig-n">{% if f.from %}<span>{{ f.from }} →</span> {% endif %}<span class="fig-to">{{ f.to }}</span></p>
-      <p class="fig-text">{{ f.text }}</p>
+    <li class="orow{% if forloop.first %} is-featured{% endif %}">
+      <a class="orow-head" href="/projects/in-house-tools/#{{ f.id }}">
+        <span class="o-num" aria-hidden="true">0{{ forloop.index }}</span>
+        <span class="o-title">{{ f.title }}</span>
+        <span class="o-short">{{ f.text }}</span>
+        <span class="o-price">{{ f.figure }}</span>
+        <span class="o-arrow" aria-hidden="true">→</span>
+      </a>
     </li>
     {%- endfor %}
   </ul>
-  <p class="figs-more"><a href="/projects/in-house-tools/" class="link-arrow">{{ h.figures_link }}<span aria-hidden="true"> →</span></a></p>
+  <p class="after"><a href="/projects/in-house-tools/" class="link-arrow">{{ h.figures_link }}<span aria-hidden="true"> →</span></a></p>
 </section>
 
 <!-- Projects rail: projects with home_order (not hide_from_home), first rail_limit,

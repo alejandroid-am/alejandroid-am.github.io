@@ -9,10 +9,12 @@
 - **About** (`/a-propos/`, `/en/about/`): background, timeline, languages and skills.
 - **Contact** (`/contact/`, `/en/contact/`): email, LinkedIn and Instagram.
 - **Case studies** (`/projects/<name>/`, in English):
+  - In-House Tools — Three internal tools and a new supplier intake workflow, designed and built for a small e-commerce team (anonymised)
   - Keep Breathing — Survival FPS made in 48 hours at Global Game Jam 2026; Alejandro was project lead, game designer, 3D artist and UI designer. Best Technical Achievement
   - BEDiZEN — Final project for the CCI Campus Alsace Web UX/UI Designer certification. Brand and UX/UI; v1 coded by hand, v2 built with AI on a 4-column grid Alejandro defined; database, hosting and WordPress set up by Alejandro
   - Spin App — Brand and UX redesign of a mobile top-up app that moves the reward wheel to after payment. Never implemented, for lack of funding
   - WorkPics — Logo and app screens for a developer friend's field reporting app for construction teams, published on Google Play
+  - Garabato — Alejandro's own hand-drawn wireframing tool in one HTML file; it replaces Balsamiq in the interface design process
   - Cinéville Festival — Surrealist film festival poster, made as a graded exam exercise (not a real client)
   - Other Works — Illustration, logo design, and digital art gallery
 

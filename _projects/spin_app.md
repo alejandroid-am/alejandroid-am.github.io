@@ -7,10 +7,9 @@ role_short: UI/UX & Brand
 result: Proposed redesign (not implemented), for lack of funding.
 tools: Figma, Illustrator, Photoshop
 year: 2025
-home_order: 5
-wink: wheel
+home_order: 6
 status: Proposed redesign (not implemented)
-hide_from_home: true   # still hidden from the home rail (Ale, 2026-11-12); order 5 for "next project"
+hide_from_home: true   # still hidden from the home rail (Ale, 2026-11-12); order 6 for "next project"
 last_modified_at: 2026-12-13
 categories: ux-ui identity motion
 cover_image: /assets/img/spin_view.webp
