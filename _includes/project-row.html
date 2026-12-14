@@ -20,7 +20,7 @@
   </div>
   <p class="prow-desc lock-label">{% include lock-icon.html %}{{ t.locked_label }}</p>
   {%- else %}
-  <span class="prow-media"><img src="{{ p.thumb_image | default: p.cover_image }}" alt="{{ h.cover_alt | replace: '%s', p_title }}" width="800" height="500" loading="lazy" decoding="async">{% include wink.html kind=p.wink %}</span>
+  <span class="prow-media"><img src="{{ p.thumb_image | default: p.cover_image }}" alt="{{ h.cover_alt | replace: '%s', p_title }}" width="800" height="500" loading="lazy" decoding="async"></span>
   <div>
     <h2 class="prow-title"><a href="{{ p.url }}"{% if p_en %} hreflang="en"{% endif %}>{{ p_title }}</a></h2>
     <span class="prow-meta"{% if p_en %} lang="en"{% endif %}>{{ p_role }}</span>

@@ -9,7 +9,7 @@
    5. Words that light up with the scroll
    6. Projects rail (pinned, short vertical distance per card)
    7. Timeline (About)
-   8. Home figures and project cards: one short movement when seen
+   8. Home figures: one short movement when seen
    9. Open the <details> targeted by the URL hash
   10. Image carousel (case studies)
   11. Footer signature (drawn once per visit)
@@ -247,7 +247,7 @@
       moveRail();
     });
   };
-  /* 8. Home figures (.fig) and the small drawings of the project cards (.wink):
+  /* 8. Home figures (.fig):
      .is-in is added once, when the element is in view; the movement is in site.css (17).
      With reduced motion nothing is added and nothing moves: the CSS shows the end state. */
   const seen = document.querySelectorAll("[data-seen]");

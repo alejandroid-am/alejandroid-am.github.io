@@ -8,10 +8,9 @@ context: Multi-brand e-commerce SME, Strasbourg
 year: 2024-2026
 project_type: Internal tools
 home_order: 1
-wink: progress
 last_modified_at: 2026-12-13
 categories: tools ux-ui
-cover_image: /assets/img/in-house-tools/recherche-stats-card.webp
+cover_image: /assets/img/in-house-tools/visuels-app-maison.webp
 
 # --- Layout C "Gallery with captions" (see _projects/spin_app.md) ---
 # ANONYMISED on purpose: never write the employer's name, its brands or internal data

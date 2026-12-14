@@ -22,7 +22,7 @@
   14. Case-study includes (_includes/case/)
   15. Small screens
   16. Reduced motion
-  17. Figures, project winks, tool steps
+  17. Figures, tool steps
 =================================================================
 */
 
@@ -844,7 +844,7 @@ html.no-js .case-c .carousel-btn, html.no-js .case-c .carousel-counter { display
 .case-pair.is-match .case-video-box { width: 100% !important; }
 .case-pair.is-match .case-video video { background: #fff; }
 
-/* 17. Figures, project winks, tool steps ----------------------- */
+/* 17. Figures, tool steps ----------------------- */
 /* Home figures. At rest (no JS, reduced motion) everything is drawn. With motion: the line
    draws itself, the number slides in, then the marker stroke. The text is never hidden. */
 .figures { overflow-x: clip; }   /* the numbers slide in from 28 px to the right */
@@ -866,34 +866,8 @@ html.no-js .case-c .carousel-btn, html.no-js .case-c .carousel-counter { display
 
 .card-status { color: var(--ink); font-weight: 600; }
 
-/* Project winks (_includes/wink.html): one movement each, once, never a loop */
-.prow-media { position: relative; }
-.wink { position: absolute; right: 0; top: 0; z-index: 1; display: grid; place-items: center; min-width: 76px; height: 68px; padding: 10px 12px; background: var(--bg); color: var(--ink); pointer-events: none; }
-.wink svg { width: auto; height: 46px; max-width: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; overflow: visible; }
-.wink .wink-fill { fill: var(--y); }
-.wink .wink-ink { fill: currentColor; }
-.wink .wink-y { fill: var(--y); }
-.wink-move { transform-box: fill-box; transform-origin: center; }
-.wink--progress { align-content: center; gap: 8px; padding-inline: 14px; }
-.wink-text { font-size: 15px; font-weight: 700; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
-.wink-bar { width: 100%; height: 10px; border: 2px solid currentColor; }
-.wink-bar > span { display: block; height: 100%; background: var(--y); transform-origin: left; }
-.js-motion .wink-bar > span { transform: scaleX(0); }
-.js-motion .wink.is-in .wink-bar > span { transform: none; transition: transform .6s cubic-bezier(.45, .05, .35, 1) .2s; }
-.js-motion .wink--glasses.is-in .wink-move { animation: wink-glasses .6s ease-in-out .2s; }
-.js-motion .wink--wheel.is-in .wink-move { animation: wink-turn .6s var(--ease) .2s; }
-.js-motion .wink--reel.is-in .wink-move { animation: wink-turn .6s ease-in-out .2s; }
-/* One slow breath (out, in, out), then still: under the 5 s of WCAG 2.2.2 */
-.js-motion .wink--breath.is-in .wink-move { animation: wink-breath 4s ease-in-out .2s; }
-/* Camera shutter: one solid blink over the picture, no fade, one single time */
-.wink--shutter::after { content: ""; position: absolute; right: 0; top: 0; width: 100vw; height: 100vh; background: var(--bg); visibility: hidden; }
-.js-motion .wink--shutter.is-in::after { animation: wink-shutter .2s step-end .3s; }
-@keyframes wink-glasses { 50% { transform: perspective(160px) rotateY(48deg); } }
-@keyframes wink-turn { from { transform: rotate(-180deg); } }
-@keyframes wink-breath { 50% { transform: scale(.25); } }
-@keyframes wink-shutter { 0%, 60% { visibility: visible; } 61%, 100% { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
-  .fig::before, .fig-n, .fig-to, .wink *, .wink::after { animation: none !important; transition: none !important; }
+  .fig::before, .fig-n, .fig-to { animation: none !important; transition: none !important; }
 }
 
 /* In-House Tools: problem / what I did / result */
@@ -911,8 +885,4 @@ html.no-js .case-c .carousel-btn, html.no-js .case-c .carousel-counter { display
 @media (max-width: 860px) {
   .fig { grid-template-columns: 1fr; padding: 28px 0; }
   .tool-steps { grid-template-columns: 1fr; gap: 4px; }
-}
-@media (max-width: 600px) {
-  .wink { height: 58px; min-width: 64px; padding: 8px 10px; }
-  .wink svg { height: 38px; }
 }

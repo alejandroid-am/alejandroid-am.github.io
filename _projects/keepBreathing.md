@@ -9,7 +9,6 @@ tools: Unity, Blender, Figma
 team: 5 Developers, 2 Designers
 year: 2026
 home_order: 3
-wink: breath
 last_modified_at: 2026-12-13
 categories: game-dev 3d-art ux-ui
 cover_image: /assets/img/KeepBreathing/keep-breathing-cover.webp
