@@ -1,0 +1,25 @@
+{%- comment -%}
+  Small nod to a project, in a corner of its card (home rail and /projets/).
+  Front matter of the project: wink: progress | glasses | breath | shutter | wheel | reel
+  Decorative only (aria-hidden). The drawing is complete without JS and with reduced
+  motion; otherwise it moves once, when the card comes into view (site.js adds .is-in,
+  site.css section 17). Param: include.kind
+{%- endcomment -%}
+{%- if include.kind %}
+<span class="wink wink--{{ include.kind }}" data-seen aria-hidden="true">
+{%- case include.kind -%}
+{%- when "progress" -%}
+<span class="wink-text">1-2 h → 10 min</span><span class="wink-bar"><span></span></span>
+{%- when "glasses" -%}
+<svg viewBox="0 0 64 40" focusable="false"><g class="wink-move"><rect class="wink-y" x="6" y="13" width="22" height="16" rx="5"/><rect class="wink-y" x="36" y="13" width="22" height="16" rx="5"/><path d="M28 18c2.5-2.5 5.500-2.500 8 0M6 17 2 12M58 17l4-5"/></g></svg>
+{%- when "breath" -%}
+<svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="19"/><circle class="wink-move wink-fill" cx="24" cy="24" r="16"/></svg>
+{%- when "shutter" -%}
+<svg viewBox="0 0 56 44" focusable="false"><path d="M5 12h11l4-6h16l4 6h11v26H5z"/><circle cx="28" cy="24" r="9"/><circle class="wink-fill" cx="28" cy="24" r="4"/></svg>
+{%- when "wheel" -%}
+<svg viewBox="0 0 48 52" focusable="false"><g class="wink-move"><path class="wink-fill" d="M24 29V10a19 19 0 0 1 16.450 9.500zM24 29l16.450 9.500A19 19 0 0 1 24 48zM24 29 7.550 38.500a19 19 0 0 1 0-19z"/><circle cx="24" cy="29" r="19"/><path d="M24 10v38M7.550 19.500l32.900 19M7.550 38.500l32.900-19"/></g><path class="wink-ink" d="M19 2h10l-5 10z"/></svg>
+{%- when "reel" -%}
+<svg viewBox="0 0 60 48" focusable="false"><path d="M24 43h34"/><g class="wink-move"><circle cx="24" cy="24" r="19"/><circle class="wink-fill" cx="24" cy="13" r="4.500"/><circle cx="34.500" cy="20.600" r="4.500"/><circle cx="30.500" cy="33" r="4.500"/><circle cx="17.500" cy="33" r="4.500"/><circle cx="13.500" cy="20.600" r="4.500"/><circle class="wink-ink" cx="24" cy="24" r="1.500"/></g></svg>
+{%- endcase -%}
+</span>
+{%- endif %}

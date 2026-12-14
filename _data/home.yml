@@ -20,27 +20,20 @@ fr:
   value: "Je m'appelle Alejandro, je vis à Strasbourg. Je conçois des interfaces, des identités de marque et des outils internes qui font gagner du temps aux équipes, et je les construis jusqu'au bout. Je travaille en français, <span lang=\"en\">in English</span>, <span lang=\"es\">en español</span>."
   projects_btn: Voir les projets
   cv_btn: Télécharger le CV
-  # One scene, two steps: the words of step 1 light up while scrolling, then step 2 takes
-  # its place (desktop). Plain text only (no HTML).
-  scene_label: Le point de départ
-  scene:
-    - "Dans une petite équipe, chaque tâche répétitive coûte des heures."
-    - "J'identifie ces tâches, je conçois l'outil, je le construis et je forme l'équipe à l'utiliser."
-  # Three figures. Facts given by Ale: do not round, do not add. id = anchor on the In-House page.
+  # Three figures. Facts given by Ale: do not round, do not add. from / to: the part
+  # after the arrow gets the marker stroke. figures_intro: plain text only (no HTML),
+  # its words light up while scrolling (desktop).
   figures_title: En chiffres
+  figures_intro: "Vous êtes ici pour voir ce que je fais. Le voici, en trois chiffres."
   figures:
-    - id: reception
-      title: Réception fournisseurs
-      text: "Un nouveau flux de travail pour les imports et les créations de produits par lots, avec contrôle des anomalies."
-      figure: "1-2&nbsp;h → 10&nbsp;min"
-    - id: recherche
-      title: Moteur de recherche e-commerce
-      text: "Un module sur mesure qui remplace un abonnement SaaS."
-      figure: "~600&nbsp;€/an"
-    - id: visuels
-      title: Générateur de visuels
-      text: "La charte (couleurs, typographie) est déjà dedans, même si vous n'êtes pas designer."
-      figure: "30-45 → 10-15&nbsp;min"
+    - from: "1-2&nbsp;h"
+      to: "10&nbsp;min"
+      text: "C'est le temps d'une réception fournisseurs, avant et après un nouveau flux de travail pour les imports et les créations de produits par lots, avec contrôle des anomalies."
+    - to: "~600&nbsp;€/an"
+      text: "C'est ce que coûtait un abonnement SaaS. J'ai construit un moteur de recherche e-commerce sur mesure qui le remplace."
+    - from: "30-45"
+      to: "10-15&nbsp;min"
+      text: "C'est le temps pour faire un visuel, avant et après mon générateur. La charte (couleurs, typographie) est déjà dedans, même si vous n'êtes pas designer."
   figures_link: "Voir ce que j'ai construit, et pourquoi"
   people_title: Ils ont travaillé avec moi
   projects_title: Projets
@@ -63,24 +56,17 @@ en:
   value: "I'm Alejandro, based in Strasbourg. I design interfaces, brand identities and internal tools that save teams time, and I build them all the way through. I work in French, in English and in Spanish."
   projects_btn: See the projects
   cv_btn: Download my CV
-  scene_label: The starting point
-  scene:
-    - "In a small team, every repetitive task costs hours."
-    - "I spot those tasks, design the tool, build it and train the team to use it."
   figures_title: In numbers
+  figures_intro: "You're here to see what I do. Here it is, in three numbers."
   figures:
-    - id: reception
-      title: Supplier intake
-      text: "A new workflow for imports and batch product creation, with anomaly checks."
-      figure: "1-2&nbsp;h → 10&nbsp;min"
-    - id: recherche
-      title: E-commerce search engine
-      text: "A custom module that replaces a SaaS subscription."
-      figure: "~€600/year"
-    - id: visuels
-      title: Visual generator
-      text: "The brand guidelines (colours, typography) are built in, even if you're not a designer."
-      figure: "30-45 → 10-15&nbsp;min"
+    - from: "1-2&nbsp;h"
+      to: "10&nbsp;min"
+      text: "That's the time one supplier intake takes, before and after a new workflow for imports and batch product creation, with anomaly checks."
+    - to: "~€600/year"
+      text: "That's what a SaaS subscription cost. I built a custom e-commerce search engine that replaces it."
+    - from: "30-45"
+      to: "10-15&nbsp;min"
+      text: "That's the time it takes to make a visual, before and after my generator. The brand guidelines (colours, typography) are built in, even if you're not a designer."
   figures_link: See what I built, and why
   people_title: People I've worked with
   projects_title: Selected Work

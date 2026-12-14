@@ -9,7 +9,7 @@ Personal portfolio built with Jekyll and hosted on GitHub Pages.
 ```
 ├── _config.yml           # Jekyll configuration
 ├── _data/                # All editable copy (FR + EN): home, about, contact, testimonials, i18n
-├── _includes/            # Page parts (home, about, contact, rows, cards)
+├── _includes/            # Page parts (home, about, contact, rows, cards, winks)
 │   └── case/             # Blocks for case studies: hero, figure, pair, video, palette, type, logo, quote, compare, detail
 ├── _layouts/             # default (chrome), project (case studies), redirect
 ├── _projects/            # One .md per case study (/projects/<name>/)

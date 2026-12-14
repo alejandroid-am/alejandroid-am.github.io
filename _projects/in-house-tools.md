@@ -8,6 +8,7 @@ context: Multi-brand e-commerce SME, Strasbourg
 year: 2024-2026
 project_type: Internal tools
 home_order: 1
+wink: progress
 last_modified_at: 2026-12-13
 categories: tools ux-ui
 cover_image: /assets/img/tools/social-generator-brand-a-ui.webp

@@ -8,6 +8,7 @@ role_short: Art Direction
 tools: Photoshop, Illustrator
 year: 2024
 home_order: 7
+wink: reel
 hide_from_home: true
 last_modified_at: 2026-12-13
 categories: illustration identity

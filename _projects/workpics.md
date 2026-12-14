@@ -8,6 +8,7 @@ year: 2025
 categories: ux-ui identity
 cover_image: /assets/img/workpics-view.webp
 home_order: 4
+wink: shutter
 status: Published on the Google Play Store
 last_modified_at: 2026-12-13
 
