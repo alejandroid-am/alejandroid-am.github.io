@@ -24,7 +24,7 @@
   </a>
   {%- else %}
   <a class="rail-card" href="{{ p.url }}"{% if p_en %} hreflang="en"{% endif %}>
-    <span class="rail-media"><img src="{{ p.rail_image | default: p.thumb_image | default: p.cover_image }}" alt="{{ h.cover_alt | replace: '%s', p_title }}" width="800" height="500" loading="lazy" decoding="async">{% include wink.html kind=p.wink %}</span>
+    <span class="rail-media"><img src="{{ p.rail_image | default: p.thumb_image | default: p.cover_image }}" alt="{{ h.cover_alt | replace: '%s', p_title }}" width="800" height="500" loading="lazy" decoding="async"></span>
     <span class="rail-cap">
       <span class="rail-num" aria-hidden="true">{{ include.num }}</span>
       <span class="rail-title">{{ p_title }}</span>

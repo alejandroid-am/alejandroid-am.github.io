@@ -355,7 +355,6 @@ html:not(.js) .h1-hint { visibility: hidden; }
 @media (forced-colors: active) { .case-detail-body mark { background: Mark; color: MarkText; forced-color-adjust: none; } }
 .rail-title { justify-self: start; }   /* the stroke spans the title, not the whole cell */
 .rail-card:is(:hover, :focus-visible) .rail-title { --mk-u: var(--mk-y); --mk-h: .3em; background-size: 100% var(--mk-h); }
-.rail-item--all { flex-basis: min(60vw, 520px); }
 .rail-all {
   display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 16 / 10;
   padding: 28px; background: var(--ink); color: var(--bg); text-decoration: none;
@@ -369,7 +368,6 @@ html:not(.js) .h1-hint { visibility: hidden; }
    clipped under the header on short screens (16:10 image + ~200 px of text). */
 .rail.is-pinned .rail-track { overflow: visible; scroll-snap-type: none; will-change: transform; }
 .rail.is-pinned .rail-item { flex-basis: min(62vw, 980px, calc((100vh - var(--header-h) - 250px) * 1.6)); }
-.rail.is-pinned .rail-item--all { flex-basis: min(60vw, 520px, calc((100vh - var(--header-h) - 250px) * 1.6)); }
 
 .home-contact { padding: 112px var(--pad); border-top: 1px solid var(--line); }
 .home-contact .display { margin-bottom: 20px; }
@@ -776,7 +774,6 @@ html.no-js .case-c .carousel-btn, html.no-js .case-c .carousel-counter { display
   .orow-body dl { grid-column: 1; grid-template-columns: 1fr; }
   .orow-cta { grid-column: 1; justify-self: start; }
   .rail-item { flex-basis: 84vw; }
-  .rail-item--all { flex-basis: 64vw; }
   .rail-cap { grid-template-columns: 32px minmax(0, 1fr); }
   .rail-go { display: none; }
   .about-top { grid-template-columns: 1fr; gap: 32px; }
